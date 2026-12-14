@@ -1,0 +1,20 @@
+/* Coverflow Slideshow · cx-cfs */
+.cx-cfs { --cx-cfs-w: 380px; --cx-cfs-ar: 1; display: grid; gap: 22px; overflow: hidden; padding: 20px 0; }
+.cx-cfs-palco { display: grid; justify-items: center; perspective: 1100px; transform-style: preserve-3d; cursor: grab; outline: none; user-select: none; }
+.cx-cfs-palco.is-arrastando { cursor: grabbing; }
+.cx-cfs-item { grid-area: 1 / 1; width: min(var(--cx-cfs-w), 62vw); aspect-ratio: var(--cx-cfs-ar); border-radius: var(--raio); overflow: hidden; background: var(--fundo-2); cursor: pointer;
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / .8); -webkit-box-reflect: below 2px linear-gradient(transparent 75%, rgb(255 255 255 / .16)); }
+.cx-cfs-item img, .cx-cfs-item video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.cx-cfs-info { display: grid; justify-items: center; gap: 10px; text-align: center; margin-top: calc(min(var(--cx-cfs-w), 62vw) * .12); }
+.cx-cfs-info.is-entrando > * { animation: cx-cfs-in .5s var(--ease) both; }
+@keyframes cx-cfs-in { from { opacity: 0; transform: translateY(8px); } }
+.cx-cfs-tag { padding: 6px 12px; border-radius: 99px; border: 1px solid var(--linha); font: 500 11px/1 var(--fonte-texto); letter-spacing: .12em; text-transform: uppercase; color: var(--acento); }
+.cx-cfs-info h3 { margin: 0; font: 700 clamp(20px, 2.4vw, 30px)/1.1 var(--fonte-titulo); }
+.cx-cfs-setas { display: flex; gap: 10px; justify-content: center; }
+.cx-cfs-setas button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--linha); background: color-mix(in srgb, var(--fundo-2) 80%, transparent); color: var(--texto); display: grid; place-items: center; cursor: pointer; transition: background .3s, color .3s, transform .3s var(--ease); backdrop-filter: blur(8px); }
+.cx-cfs-setas button:hover { background: var(--acento); color: var(--acento-texto); border-color: transparent; }
+.cx-cfs-setas button:active { transform: scale(.92); }
+.cx-cfs-setas svg { width: 20px; height: 20px; }
+.cx-cfs-pontos { display: flex; gap: 8px; justify-content: center; }
+.cx-cfs-pontos button { width: 8px; height: 8px; padding: 0; border-radius: 99px; border: 0; background: var(--linha); cursor: pointer; transition: width .4s var(--ease), background .3s; }
+.cx-cfs-pontos button.is-ativo { width: 26px; background: var(--acento); }
